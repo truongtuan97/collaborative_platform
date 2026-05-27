@@ -1,0 +1,38 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("DB_USER", "postgres") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "postgres") %>
+
+development:
+  <<: *default
+  database: collaborative_platform_development
+
+test:
+  <<: *default
+  database: collaborative_platform_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: collaborative_platform_production
+    username: collaborative_platform
+    password: <%= ENV["COLLABORATIVE_PLATFORM_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: collaborative_platform_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: collaborative_platform_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: collaborative_platform_production_cable
+    migrations_paths: db/cable_migrate

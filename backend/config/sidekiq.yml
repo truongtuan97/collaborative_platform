@@ -1,0 +1,21 @@
+:concurrency: 5
+:timeout: 25
+:verbose: false
+:pidfile: tmp/pids/sidekiq.pid
+:logfile: log/sidekiq.log
+
+development:
+  :concurrency: 2
+
+production:
+  :concurrency: 20
+
+:max_retries: 3
+:dead_max_jobs: 15000
+:dead_max_age: 15552000
+:poll_interval: 15
+
+:queues:
+  - critical
+  - [default, 2]
+  - [low, 1]
